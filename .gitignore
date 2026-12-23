@@ -1,1 +1,70 @@
-segredo/
+# ==============================================================================
+# Segredos, PKI, chaves e artefatos de nós (mantendo a estrutura via .gitkeep)
+# ==============================================================================
+segredo/*
+!segredo/.gitkeep
+!segredo/README.md
+
+segredo/ca/*
+!segredo/ca/.gitkeep
+
+segredo/nodes/*
+!segredo/nodes/.gitkeep
+
+# Bloqueio em profundidade contra qualquer chave/certificado/segredo em qualquer pasta
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.csr
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.srl
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+authorized_keys
+known_hosts
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.secret
+*credentials*
+*token*
+
+# ==============================================================================
+# Imagens, ISOs, discos virtuais e bundles pesados
+# ==============================================================================
+*.iso
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.tar
+*.tar.gz
+*.tgz
+*.tar.zst
+*.7z
+*.zip
+
+# ==============================================================================
+# Arquivos temporários, logs e lixo de editor/SO
+# ==============================================================================
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
