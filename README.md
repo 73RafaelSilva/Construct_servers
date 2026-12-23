@@ -19,24 +19,20 @@ Escolha como primeira opção teste para o projeto. testes realizados na sequein
 ## Arquitetura proposta
 
 construct_servers/
-├── Dockerfile                 # Único (modelo reutilizável)
+├── README.md
+├── docs/
+│   ├── cmd_subir_docker.md
+│   └── sistema_confianca.md
 ├── scripts/
-│   └── emitir-cert.sh         # Gera CSR + assina com a CA usando o hostname/FQDN
-├── configs/
-│   ├── sshd_config
-│   └── entrypoint.sh
-└── segredo/                   # No .gitignore (NUNCA commitar)
-    ├── ca/
-    │   ├── ca.key             # Chave privada da CA (fica só na sua máquina)
-    │   └── ca.crt             # Certificado público da CA (pode ir na imagem/ISO)
-    └── nodes/
-        ├── srv01/
-        │   ├── srv01.key
-        │   ├── srv01.crt
-        │   └── srv01.ext
-        └── srv02/
-            ├── srv02.key
-            ├── srv02.crt
-            └── srv03.ext
-
+│   └── emitir-cert.sh
+├── profiles/
+│   ├── debian-trixie/
+│   │   ├── Dockerfile
+│   │   └── configs/              # Sem o 'configs/configs' duplicado
+│   │       ├── entrypoint.sh
+│   │       └── sshd_config
+│   └── samba-ad-dc/              # Perfil experimental de AD no Linux
+│       ├── Dockerfile
+│       └── configs/
+└── segredo/                      # No .gitignore
 
