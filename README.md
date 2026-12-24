@@ -36,4 +36,11 @@ construct_servers/
 └── segredo/                  # Ignorado no Git (exceto .gitkeep)
     ├── ca/
     └── nodes/
+	    ├── ca/
+	    └── nodes/
+```
 
+## Documentação
+
+- [Comandos e automação Docker](docs/cmd_subir_docker.md)
+- [Sistema de confiança e PKI](docs/sistema_confianca.md)
