@@ -1,38 +1,39 @@
 # Construct_servers
 
-Repositório gerado com a finalidade de guardar as configs e anotações ao longo dessa intensiva de gerar conteiners dockers, configurar as aplicações desejadas, converter para ISOs bootaveis e enfim criação do homelab com um ambiente de multiplos servidores reciclados.
+Nossa meta aquié gerar uma aplicação simples que sobe dockers pré configuradas padrão, já com um sistema de confiança e gerenciamento instaurado e posteriormente migrar os serviços e configs das dockers para ISOs bootaveis.
 
-## Aplicações meta
+## Roadmap de entregáveis
 
--- Gestão de vulnerabilidade
--- Backup 
--- Gestão de ativos (AD)
--- SIEM
--- File Server
+1. **MVP 1 (atual):** Perfil `debian-trixie` funcional com SSH via chave, PKI local (`segredo/ca`) e provisionamento automatizado com rollback (`scripts/gera-docker-debian.sh`).
+2. **MVP 2:** Perfil experimental `samba-ad-dc` em laboratório.
+3. **MVP 3:** Empacotamento de configurações/rootfs e testes de boot em hardware alvo (ex.: Vostro x86_64; emulação `arm64` via `binfmt_misc`/QEMU no lab).
 
-## Sistemas operacionais
+## Aplicações meta (futuro)
 
--- debian:bookworm-slim
+- Gestão de vulnerabilidades
+- Backup
+- Gestão de ativos / diretório (Samba AD DC em lab)
+- SIEM
+- File server
 
-Escolha como primeira opção teste para o projeto. testes realizados na sequeincia serão documentados.
+## Arquitetura atual
 
-## Arquitetura proposta
-
+```text
 construct_servers/
 ├── README.md
 ├── docs/
 │   ├── cmd_subir_docker.md
 │   └── sistema_confianca.md
-├── scripts/
-│   └── emitir-cert.sh
 ├── profiles/
-│   ├── debian-trixie/
-│   │   ├── Dockerfile
-│   │   └── configs/              # Sem o 'configs/configs' duplicado
-│   │       ├── entrypoint.sh
-│   │       └── sshd_config
-│   └── samba-ad-dc/              # Perfil experimental de AD no Linux
+│   └── debian-trixie/
 │       ├── Dockerfile
 │       └── configs/
-└── segredo/                      # No .gitignore
+│           ├── entrypoint.sh
+│           └── sshd_config
+├── scripts/
+│   ├── emitir-cert.sh
+│   └── gera-docker-debian.sh
+└── segredo/                  # Ignorado no Git (exceto .gitkeep)
+    ├── ca/
+    └── nodes/
 
