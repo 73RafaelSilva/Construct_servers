@@ -164,7 +164,7 @@ for host in "$@"; do
     -p "${ssh_port}:22" \
     -v "$(pwd)/segredo/ca/ca.crt:/usr/local/share/ca-certificates/lab-ca.crt:ro" \
     -v "$(pwd)/segredo/nodes/${host}:/etc/lab-tls:ro" \
-    -v "${SSH_PUBKEY}:/home/operador/.ssh/authorized_keys:ro" \
+    -v "${SSH_PUBKEY}:/home/manutencao/.ssh/authorized_keys:ro" \
     -e "FQDN=${fqdn}" \
     -e "RUN_UPDATE_CA=1" \
     "$IMAGE_TAG" >/dev/null
