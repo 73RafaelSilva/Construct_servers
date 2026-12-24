@@ -1,6 +1,6 @@
 # Construct_servers
 
-Nossa meta aquié gerar uma aplicação simples que sobe dockers pré configuradas padrão, já com um sistema de confiança e gerenciamento instaurado e posteriormente migrar os serviços e configs das dockers para ISOs bootaveis.
+Nossa meta aqui é gerar uma aplicação simples que sobe dockers pré configuradas padrão, já com um sistema de confiança e gerenciamento instaurado e posteriormente migrar os serviços e configs das dockers para ISOs bootaveis.
 
 ## Roadmap de entregáveis
 
@@ -36,8 +36,6 @@ construct_servers/
 └── segredo/                  # Ignorado no Git (exceto .gitkeep)
     ├── ca/
     └── nodes/
-	    ├── ca/
-	    └── nodes/
 ```
 
 ## Documentação
